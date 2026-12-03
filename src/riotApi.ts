@@ -195,12 +195,13 @@ export type RiotAggregateBuildData = {
   }>;
 };
 
-export async function fetchRiotProfile(gameName: string, tagLine: string): Promise<RiotProfile> {
+export async function fetchRiotProfile(gameName: string, tagLine: string, region?: string): Promise<RiotProfile> {
   const params = new URLSearchParams({
     gameName,
     tagLine,
     count: '10'
   });
+  if (region) params.set('region', region);
   const response = await fetch(`/api/riot/profile?${params.toString()}`);
 
   if (!response.ok) {
@@ -211,8 +212,9 @@ export async function fetchRiotProfile(gameName: string, tagLine: string): Promi
   return response.json();
 }
 
-export async function fetchLeaderboard(queue = 'RANKED_SOLO_5x5'): Promise<RiotLeaderboard> {
+export async function fetchLeaderboard(queue = 'RANKED_SOLO_5x5', region?: string): Promise<RiotLeaderboard> {
   const params = new URLSearchParams({ queue, limit: '10' });
+  if (region) params.set('region', region);
   const response = await fetch(`/api/riot/leaderboard?${params.toString()}`);
 
   if (!response.ok) {
@@ -223,8 +225,9 @@ export async function fetchLeaderboard(queue = 'RANKED_SOLO_5x5'): Promise<RiotL
   return response.json();
 }
 
-export async function fetchHighEloBuilds(queue = 'RANKED_SOLO_5x5'): Promise<RiotHighEloBuilds> {
+export async function fetchHighEloBuilds(queue = 'RANKED_SOLO_5x5', region?: string): Promise<RiotHighEloBuilds> {
   const params = new URLSearchParams({ queue, limit: '3', matchCount: '2' });
+  if (region) params.set('region', region);
   const response = await fetch(`/api/riot/high-elo-builds?${params.toString()}`);
 
   if (!response.ok) {
@@ -235,9 +238,10 @@ export async function fetchHighEloBuilds(queue = 'RANKED_SOLO_5x5'): Promise<Rio
   return response.json();
 }
 
-export async function fetchRiotAggregateBuildData(queue = 'RANKED_SOLO_5x5', refresh = false): Promise<RiotAggregateBuildData> {
+export async function fetchRiotAggregateBuildData(queue = 'RANKED_SOLO_5x5', refresh = false, region?: string): Promise<RiotAggregateBuildData> {
   const params = new URLSearchParams({ queue, limit: '5', matchCount: '2' });
   if (refresh) params.set('refresh', 'true');
+  if (region) params.set('region', region);
   const response = await fetch(`/api/riot/aggregate-builds?${params.toString()}`);
 
   if (!response.ok) {
