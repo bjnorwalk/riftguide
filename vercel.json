@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "/api/riot?route=health"
+    },
+    {
+      "source": "/api/riot/(.*)",
+      "destination": "/api/riot?route=riot/$1"
+    }
+  ]
+}
